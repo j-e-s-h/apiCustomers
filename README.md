@@ -8,32 +8,45 @@ This is an API to register customers, transactions and invoives.
 ## Requirements
 
 
+```bash
+- fastapi['standard']==0.115.3
+- sqlmodel==0.0.22
+- pytest==8.4.1
+```
+
+
+
+In order to run fastapi in **developer mode**, just activate the virtual environment and run the following command:
+```bash
+fastapi dev
+```
 
 ## Project Organization
 
     ├── LICENSE
     ├── .gitignore
-    ├── environment.yml         <- The requirements file for reproducing the analysis environment.
-    ├── setup.py                <- Makes project pip installable (pip install -e .)
-    │                               so fastapicustomers can be imported.
-    ├── README.md               <- The top-level README for developers using this project.
-    ├── install.md              <- Detailed instructions to set up the virtual
-    |                              environment of this project.
-    ├── data
-    │   ├── raw                 <- The original, immutable data dump.
-    │   ├── interim             <- Intermediate data that has been transformed.
-    │   └── processed           <- The final, canonical data sets for modeling.
-    │
-    ├── utils                   <- Scripts to help with common tasks.
-    │
-    ├── models                  <- Models directory.
-    │
-    ├── test                    <- Testing directory.
-    │
-    ├── notebooks               <- Jupyter notebooks.
-    |
-    └── reports                 <- Generated analysis as HTML, PDF, LaTeX, etc.
-        └── figures             <- Generated graphics and figures to be used in reporting.
+    ├── environment.yml     
+    ├── requirements.txt
+    ├── README.md
+    ├── install.md
+    ├── app
+    │   ├── __init__.py
+    │   ├── main.py      
+    │   ├── dependencies.py        
+    │   ├── tests    
+    │   │   ├── __init__.py
+    │   │   ├── tests_customers.py      
+    │   │   └── tests.py  
+    │   └── routers
+    │       ├── __init__.py
+    │       ├── customers.py      
+    │       ├── invoices.py
+    │       ├── plans.py transactions.py
+    │       └── transactions.py
+    ├── tests
+    ├── db.py
+    ├── confitest.py
+    └── models.py
 
 
 ## License

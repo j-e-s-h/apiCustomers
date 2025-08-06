@@ -1,27 +1,26 @@
 # fastapiCustomers guide installation
 
-## Prerequisites
-
-- [Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/download.html)
-
 ## Create environment
 
+### **anaconda**
+Activate your conda virtual environment and run the `.yaml` file as follows:
 ```bash
 conda env create -f environment.yml
 activate fastapicustomers
 ```
 
-## Set up project's module
-
-To move beyond notebook prototyping, all reusable code should go into the project module . To use that package inside your project, install the project's module in editable mode, so you can edit files in the folder and use the modules inside your notebooks :
-
+### **pip**
+To create a virtual environment using python run:
 ```bash
-pip install --editable .
+python -m venv
 ```
+**Note**. I´ts important to have a python version >=3.9
 
-To use the module inside your notebooks, add `%autoreload` at the top of your notebook :
-
-```python
-%load_ext autoreload
-%autoreload 2
+Activate the virtual environment
+```bash
+source venv/bin/activate
+```
+Install the file `requirements.txt`
+```bash
+pip install -r requirements
 ```

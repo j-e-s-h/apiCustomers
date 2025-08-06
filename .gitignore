@@ -136,19 +136,3 @@ dmypy.json
 
 # Cython debug symbols
 cython_debug/
-
-# Exclude data from source control by default
-data/raw/*
-!data/raw/.gitkeep
-data/interim/*
-!data/interim/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
-
-# Exclude testing
-test/*
-!test/.gitkeep
-
-# Exclude models
-models/*
-!models/.gitkeep

@@ -1,0 +1,46 @@
+import pytest
+from fastapi.testclient import TestClient
+from dotenv import load_dotenv
+from sqlmodel import SQLModel, Session
+from sqlalchemy import create_engine
+from sqlalchemy.pool import StaticPool
+from os import getenv
+
+from app.main import app
+from db import get_session
+
+
+# Cargar las variables de entorno desde un archivo .env
+load_dotenv()
+# Obtener la URL de conexión desde las variables de entorno
+DATABASE_URL = getenv("DATABASE_URL")
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL no está definido en el archivo .env")
+
+engine = create_engine(
+    DATABASE_URL, 
+    connect_args={'check_same_thread': False},
+    poolclass=StaticPool
+)
+
+
+@pytest.fixture(name='session')
+def session_fixture():
+    SQLModel.metadata.create_all(engine)
+    with Session(engine) as session:
+        yield session
+    SQLModel.metadata.drop_all(engine)
+
+
+
+@pytest.fixture(name='client')
+def client_fixture(session: Session):
+    def get_session_override():
+        return session
+    
+    app.dependency_overrides[get_session] = get_session_override
+    client = TestClient(app)
+    yield client
+
+    app.dependency_overrides.clear()
+    

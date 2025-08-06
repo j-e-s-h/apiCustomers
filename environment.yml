@@ -2,20 +2,10 @@
 
 name: fastapicustomers
 channels:
-  - anaconda
-  - conda-forge
   - defaults
 dependencies:
-  - jupyter
-  - jupyterlab
-  - matplotlib
-  - numpy
-  - pandas
-  - pip
-  - plotly
   - python=3.10
-  - scipy
-  - seaborn
-  - scikit-learn
   - pip:
-    
+    - fastapi['standard']==0.115.3
+      - sqlmodel==0.0.22
+      - pytest==8.4.1
