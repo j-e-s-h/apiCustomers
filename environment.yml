@@ -1,0 +1,21 @@
+# conda env create --file environment.yml
+
+name: fastapicustomers
+channels:
+  - anaconda
+  - conda-forge
+  - defaults
+dependencies:
+  - jupyter
+  - jupyterlab
+  - matplotlib
+  - numpy
+  - pandas
+  - pip
+  - plotly
+  - python=3.10
+  - scipy
+  - seaborn
+  - scikit-learn
+  - pip:
+    
